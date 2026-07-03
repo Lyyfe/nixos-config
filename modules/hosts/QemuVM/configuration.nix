@@ -6,7 +6,14 @@
   ...
 }:
 {
-  flake.nixosModules.QemuVMConfiguration = { config, lib, pkgs, ... }: {
+  flake.nixosModules.QemuVMConfiguration =
+    {
+      config,
+      lib,
+      pkgs,
+      ...
+    }:
+    {
       imports = [
         self.nixosModules.QemuVMHardware
       ];
@@ -106,6 +113,7 @@
         spice-vdagent
         nixd
         nil
+        gh
       ];
 
       system.stateVersion = "26.05"; # DONT TOUCH THIS
